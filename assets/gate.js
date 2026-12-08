@@ -2,7 +2,7 @@
    量化方块 · 统一启动门禁
    1) 进入前必须填写用户自己的 DeepSeek API Key（仅存本机 localStorage）
    2) 每次会话首次进入弹出作者微信二维码
-   3) 右下角常驻「API / 专业机构」入口
+   3) 右下角常驻「API / 专业量化」入口
    ===================================================================== */
 (function () {
   'use strict';
@@ -61,11 +61,20 @@
       + '.dq-note a{color:var(--cyan,#00e5ff);text-decoration:none}'
       + '.dq-foot{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08);text-align:center;font-size:10px;color:var(--dim,#5a6c96);letter-spacing:.5px}'
       + '.dq-foot b{color:var(--gold,#ffd60a);letter-spacing:1px}'
-      + '.dq-qrbox{position:relative;margin:14px auto 20px;width:min(210px,58vw);padding:8px;border-radius:14px;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.38)}'
-      + '.dq-qrbox img{display:block;width:100%;border-radius:6px}'
-      + '.dq-qrtip{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;'
-      + 'background:linear-gradient(90deg,#07c160,#0aa85a);color:#fff;font-size:9.5px;letter-spacing:.6px;'
-      + 'padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(7,193,96,.35)}'
+      + '.dq-qrrow{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:12px auto 20px}'
+      + '.dq-qrbox{position:relative;width:min(190px,46vw);padding:0;border-radius:16px;background:transparent;box-shadow:0 10px 34px rgba(0,0,0,.38)}'
+      + '.dq-qrbox img{display:block;width:100%;height:auto;border-radius:16px}'
+      + '.dq-qrtip{position:relative;display:table;margin:9px auto 0;white-space:nowrap;'
+      + 'background:linear-gradient(90deg,#12b7f5,#0a84ff);color:#fff;font-size:9.5px;letter-spacing:.6px;'
+      + 'padding:3px 10px;border-radius:999px}'
+      + '.dq-probox{position:relative;width:min(165px,40vw);border-radius:16px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.38)}'
+      + '.dq-probox img{display:block;width:100%;height:100%;object-fit:contain}'
+      + '.dq-protip{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap;'
+      + 'background:linear-gradient(90deg,#12b7f5,#0a84ff);color:#fff;font-size:11px;'
+      + 'padding:4px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35)}'
+      + '.dq-links{margin:0 0 12px}'
+      + '.dq-link{display:flex;align-items:center;justify-content:center;padding:10px;border-radius:8px;font-size:12px;font-weight:700;'
+      + 'letter-spacing:.5px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#12b7f5,#0a84ff);box-shadow:0 6px 16px rgba(18,183,245,.3)}'
       + '.dq-hook{margin:2px 0 12px;padding:11px 14px;border-radius:12px;text-align:left;'
       + 'background:linear-gradient(135deg,rgba(var(--cyan-rgb,0,229,255),.13),rgba(255,47,214,.09));'
       + 'border:1px solid rgba(var(--cyan-rgb,0,229,255),.3);box-shadow:inset 0 0 22px rgba(var(--cyan-rgb,0,229,255),.06)}'
@@ -110,7 +119,7 @@
       +   '<button class="dq-btn2" id="dqKeyDemo">先看演示（无需 Key）→</button>'
       +   '<div class="dq-note">Key 只保存在本机浏览器 localStorage，不会上传到任何服务器 · '
       +     '<a href="https://platform.deepseek.com" target="_blank" rel="noopener">获取 Key ↗</a></div>'
-      +   '<div class="dq-foot">使用问题 / 量化交流：右下角「📈 专业机构」</div>'
+      +   '<div class="dq-foot">使用问题 / 量化交流：右下角「📈 专业量化」</div>'
       + '</div>';
     document.body.appendChild(el);
     document.getElementById('dqKeySave').onclick = function () {
@@ -174,14 +183,21 @@
       +   '<div class="dq-badge">✓</div>'
       +   '<div class="dq-title">欢迎使用量化方块</div>'
       +   '<div class="dq-sub">这是一版娱乐化的策略收益演示，把回测结果做成方块堆着玩，直观、好懂。<br>策略逻辑与回测代码全部开源，可自行核对。</div>'
-      +   '<div class="dq-hook"><b>想体验专业机构量化？</b>'
-      +     '<span>扫码交流，免费体验专业机构量化。</span></div>'
-      +   '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="微信二维码">'
-      +     '<span class="dq-qrtip">微信扫码 · 专业机构量化交流</span></div>'
+      +   '<div class="dq-hook"><b>想体验专业量化？</b>'
+      +     '<span>扫码交流，免费体验专业量化。</span></div>'
+      +   '<div class="dq-qrrow">'
+      +     '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="QQ群二维码">'
+      +       '<span class="dq-qrtip">QQ扫码 · WGG股票量化VIP群</span></div>'
+      +     '<div class="dq-probox"><img src="' + WECHAT_QR.replace(/wechat-qr\.png$/i, 'pro-software.jpg') + '" alt="本人自制实战专业量化软件">'
+      +       '<span class="dq-protip">本人自制实战专业量化软件</span></div>'
+      +   '</div>'
+      +   '<div class="dq-links">'
+      +     '<a class="dq-link" href="https://www.vwxm.com/links/4DE75AB2" target="_blank" rel="noopener">专业软件体验 →</a>'
+      +   '</div>'
       +   '<div class="dq-trust">'
       +     '<div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>'
       +     '<div><b>✓</b><span>可交流策略研究与回测方法（历史案例，仅供研究）</span></div>'
-      +     '<div><b>✓</b><span>如后续提供投顾类服务，由持牌机构在合规前提下开展</span></div>'
+      +     '<div><b>✓</b><span>如后续提供投顾类服务，由持牌方在合规前提下开展</span></div>'
       +   '</div>'
       +   '<button class="dq-btn" id="dqContactOk">先玩娱乐版 →</button>'
       +   '<div class="dq-risk">本项目为开源技术演示，不构成荐股；如需投顾类服务请核验对方持牌资质。本页面不构成任何投资建议，历史回测不代表未来收益，市场有风险。</div>'
@@ -207,7 +223,7 @@
     var box = document.createElement('div');
     box.id = 'dqFloat';
     box.className = 'dq-float';
-    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatWx">📈 专业机构</button>';
+    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatWx">📈 专业量化</button>';
     document.body.appendChild(box);
     document.getElementById('dqFloatApi').onclick = openKeyGate;
     document.getElementById('dqFloatWx').onclick = function () { showContact(); };
